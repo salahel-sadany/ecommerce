@@ -11,7 +11,12 @@ const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine({
-  allowedHosts: ['localhost', 'shopsphere-ecomm.vercel.app'],
+  allowedHosts: [
+    'localhost',
+    'shopsphere-ecomm.vercel.app',
+    process.env['VERCEL_URL'],
+    process.env['VERCEL_PROJECT_PRODUCTION_URL'],
+  ].filter((host): host is string => Boolean(host)),
 });
 
 /**
